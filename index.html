@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mulyadi ❤️ Deasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="no-scroll">
+
+    <audio id="bg-music" loop>
+        <source src="audio/Best Part audio.mp3" type="audio/mpeg">
+    </audio>
+    <div id="audio-control" onclick="toggleMusic()">🎵</div>
+
+    <div class="container">
+
+        <section id="cover">
+            <p class="sub-title">Undangan Pernikahan</p>
+            <h1 class="main-title cursive-title">Mulyadi<br>&<br>Deasy</h1>
+            <br>
+            <button class="btn" onclick="openInvitation()">Buka Undangan</button>
+        </section>
+
+        <section id="mempelai">
+            <h1 class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</h1>
+            <p class="greeting-text"><em>Assalamu'alaikum Wr. Wb.</em></p>
+            <p class="intro-text">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i ke acara pernikahan kami:</p>
+            
+            <div class="mempelai-box">
+                <h2 class="cursive-name">Mulyadi</h2>
+                <p>Putra dari Bapak Sulaiman (Alm) & Ibu Emung</p>
+                <h2 class="ampersand">&</h2>
+                <h2 class="cursive-name">Deasy Natalia Siahaan</h2>
+                <p>Putri dari Bapak Sorta Saut M Siahaan & Ibu Deden Hermawati</p>
+            </div>
+        </section>
+
+        <section id="acara">
+            <div class="countdown-container" style="margin-bottom: 50px;">
+                <div class="countdown-item"><span id="days">00</span>Hari</div>
+                <div class="countdown-item"><span id="hours">00</span>Jam</div>
+                <div class="countdown-item"><span id="minutes">00</span>Menit</div>
+                <div class="countdown-item"><span id="seconds">00</span>Detik</div>
+            </div>
+
+            <h2 class="section-title">Rangkaian Acara</h2>
+
+            <div class="card">
+                <h3>Akad Nikah</h3>
+                <p><strong>Hari/Tanggal:</strong> Senin, 22 Juni 2026</p>
+                <p><strong>Tempat:</strong> KUA Kecamatan Sukaraja</p>
+            </div>
+
+            <div class="card">
+                <h3>Resepsi Pernikahan</h3>
+                <p><strong>Hari/Tanggal:</strong> Jumat, 26 Juni 2026</p>
+                <p><strong>Waktu:</strong> 09.00 WIB - Selesai</p>
+                <p><strong>Tempat:</strong> <br>Kp. Pondok Manggis RT 002/004<br>Gg. Seri, Bojong Baru<br>Bojonggede, Kab. Bogor</p>
+            </div>
+
+            <h3 class="section-title">Lokasi Acara</h3>
+            <p class="intro-text">Berikut adalah lokasi acara pernikahan kami.<br>Silakan klik peta untuk navigasi.</p>
+            <iframe class="maps-placeholder" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3019.6988836689766!2d106.80789177499256!3d-6.4807599935111515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMjgnNTAuNyJTIDEwNsKwNDgnMzcuNyJF!5e1!3m2!1sen!2sid!4v1781913977588!5m2!1sen!2sid" allowfullscreen="" loading="lazy"></iframe>
+        </section>
+
+        <section id="amplop">
+            <h2 class="section-title">Amplop Digital</h2>
+            <p class="intro-text">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberikan tanda kasih, Anda dapat menyalurkannya melalui:</p>
+            
+            <div class="wallet-info">
+                <p><strong>Bank BCA</strong></p>
+                <p>Nomor Rekening: <span id="norek-bca">7380599672</span></p>
+                <p>a.n Mulyadi</p>
+                <button class="btn-copy" onclick="copyToClipboard('norek-bca', this)">
+                    <i class="far fa-copy"></i> Salin No. Rekening
+                </button>
+            </div>
+        </section>
+
+        <section id="rsvp-ucapan-section">
+            <h2 class="section-title">RSVP & Ucapan Doa</h2>
+            <p class="intro-text" style="margin-bottom: 15px;">Konfirmasikan kehadiran Anda dan berikan doa terbaik untuk kedua mempelai:</p>
+            
+            <form id="combined-form" onsubmit="submitCombinedForm(event)">
+                <input type="text" id="form-name" placeholder="Nama Anda" required>
+                
+                <select id="form-status" required>
+                    <option value="" disabled selected>Apakah Anda akan hadir?</option>
+                    <option value="Hadir">Ya, Saya Akan Hadir</option>
+                    <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                </select>
+                
+                <textarea id="form-text" rows="4" placeholder="Tulis ucapan selamat dan doa terbaik Anda di sini..." required></textarea>
+                
+                <button type="submit" class="btn btn-full">Kirim Ucapan & RSVP</button>
+            </form>
+
+            <div id="wishes-display"></div>
+        </section>
+
+        <footer>
+            <div class="footer-container">
+                <p class="mb-0">© <span id="currentYearFooter"></span> Mulyadi❤️ Deasy. All Rights Reserved.</p>
+                <p class="designer-credit">
+                    Design with <i class="fas fa-heart text-danger"></i> by 
+                    <a href="https://www.instagram.com/aullnisa/" target="_blank" class="designer-link">@aullnisa</a>
+                    <br>
+                    <a href="https://nisa-portfolio.netlify.app/" target="_blank" class="portfolio-link">look my portfolio</a>
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
